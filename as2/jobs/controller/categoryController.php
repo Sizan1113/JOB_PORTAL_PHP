@@ -1,0 +1,4 @@
+class categoryController{
+    $categoryTable;
+    
+}
