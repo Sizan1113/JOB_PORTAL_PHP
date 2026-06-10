@@ -1,10 +1,10 @@
 <?php
 spl_autoload_register(function($classname){
-    require '../class/'. $classname . '.php';
+    require '../classes/'. $classname . '.php';
 });
 
-$user = new \A\User();
+$user = new A/User();
 $user ->display();
 
-$u = new \B\User();
+$u = new B/User();
 $u ->display();
