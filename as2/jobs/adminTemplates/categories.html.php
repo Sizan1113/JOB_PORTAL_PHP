@@ -1,61 +1,65 @@
-	<section class="left">
-		<ul>
-			<li><a href="jobs.php">Jobs</a></li>
-			<li><a href="categories.php">Categories</a></li>
+<?php
+/**
+ * adminTemplates/categories.html.php
+ *
+ * Expects: $categories (Category[]), $errors (string[]), $flash
+ * Jo's requirement #3 fix: this is the single source of category
+ * management - the nav bar and every category page read from the
+ * same CategoryController::findAll(), so anything added here appears
+ * everywhere immediately.
+ */
+use JosJobs\Category;
+use JosJobs\Csrf;
 
-		</ul>
-	</section>
-	<section class="right">
+$flashMessages = [
+    'created' => 'Category added.',
+    'updated' => 'Category updated.',
+    'deleted' => 'Category deleted.',
+];
+?>
+<h1>Manage Categories</h1>
 
-	<?php
+<?php if ($flash && isset($flashMessages[$flash])): ?>
+<div class="alert alert-success"><?= e($flashMessages[$flash]) ?></div>
+<?php endif; ?>
 
-		if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) {
-		?>
+<?php if ($errors): ?>
+<div class="alert alert-error"><ul><?php foreach ($errors as $err): ?><li><?= e($err) ?></li><?php endforeach; ?></ul></div>
+<?php endif; ?>
 
+<h2>Add New Category</h2>
+<form method="post" action="/admin/index.php?page=addCategories" class="form-inline">
+    <?= Csrf::field() ?>
+    <input type="text" name="name" placeholder="Category name..." required>
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>
 
-			<h2>Categories</h2>
-
-			<a class="new" href="addcategory.php">Add new category</a>
-
-			<?php
-			echo '<table>';
-			echo '<thead>';
-			echo '<tr>';
-			echo '<th>Name</th>';
-			echo '<th style="width: 5%">&nbsp;</th>';
-			echo '<th style="width: 5%">&nbsp;</th>';
-			echo '</tr>';
-
-			// $categories = $pdo->query('SELECT * FROM category');
-
-			foreach ($categories as $category) {
-				echo '<tr>';
-				echo '<td>' . $category['name'] . '</td>';
-				echo '<td><a style="float: right" href="editcategory.php?id=' . $category['id'] . '">Edit</a></td>';
-				echo '<td><form method="post" action="deletecategory.php">
-				<input type="hidden" name="id" value="' . $category['id'] . '" />
-				<input type="submit" name="submit" value="Delete" />
-				</form></td>';
-				echo '</tr>';
-			}
-
-			echo '</thead>';
-			echo '</table>';
-
-		}
-
-		else {
-			?>
-			<h2>Log in</h2>
-
-			<form action="index.php" method="post">
-				<label>Password</label>
-				<input type="password" name="password" />
-
-				<input type="submit" name="submit" value="Log In" />
-			</form>
-		<?php
-		}
-	?>
-
-</section>
+<h2>Existing Categories</h2>
+<table class="admin-table">
+    <thead><tr><th>ID</th><th>Name</th><th>Jobs</th><th>Actions</th></tr></thead>
+    <tbody>
+    <?php /** @var Category $cat */ foreach ($categories as $cat): ?>
+    <tr>
+        <td><?= $cat->id ?></td>
+        <td>
+            <form method="post" action="/admin/index.php?page=addCategories" style="display:flex;gap:.5rem;">
+                <?= Csrf::field() ?>
+                <input type="hidden" name="id" value="<?= $cat->id ?>">
+                <input type="text" name="name" value="<?= e($cat->name) ?>" required>
+                <button type="submit" class="btn btn-small">Save</button>
+            </form>
+        </td>
+        <td><?= $cat->jobCount ?></td>
+        <td>
+            <form method="post" action="/admin/index.php?page=deleteCategory"
+                  onsubmit="return confirm('Delete this category?')">
+                <?= Csrf::field() ?>
+                <input type="hidden" name="id" value="<?= $cat->id ?>">
+                <button type="submit" class="btn btn-small btn-danger"
+                    <?= $cat->jobCount > 0 ? 'disabled title="In use by existing jobs"' : '' ?>>Delete</button>
+            </form>
+        </td>
+    </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

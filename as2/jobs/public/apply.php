@@ -1,145 +1,53 @@
 <?php
-$pdo = new PDO('mysql:dbname=job;host=mysql', 'student', 'student');
-session_start();
-?>
-<!DOCTYPE html>
-<html>
-	<head>
-		<link rel="stylesheet" href="/styles.css"/>
-		<title>Jo's Jobs - Apply</title>
-	</head>
-	<body>
-	<header>
-		<section>
-			<aside>
-				<h3>Office Hours:</h3>
-				<p>Mon-Fri: 09:00-17:30</p>
-				<p>Sat: 09:00-17:00</p>
-				<p>Sun: Closed</p>
-			</aside>
-			<h1>Jo's Jobs</h1>
+/**
+ * public/apply.php
+ *
+ * Public "Apply for this job" form. Validates input, handles the CV
+ * upload, and persists to the `applicants` table via
+ * ApplicantController - no database logic lives in the template.
+ *
+ * Usage: /apply.php?id=3
+ */
 
-		</section>
-	</header>
-	<nav>
-		<ul>
-			<li><a href="/">Home</a></li>
-			<li>Jobs
-				<ul>
-					<li><a href="/it.php">IT</a></li>
-					<li><a href="/hr.php">Human Resources</a></li>
-					<li><a href="/sales.php">Sales</a></li>
+declare(strict_types=1);
 
-				</ul>
-			</li>
-			<li><a href="/about.html">About Us</a></li>
-		</ul>
+require_once __DIR__ . '/../bootstrap.php';
 
-	</nav>
-	<img src="/images/randombanner.php"/>
-	<main class="sidebar">
+use JosJobs\JobController;
+use JosJobs\ApplicantController;
+use JosJobs\Csrf;
 
-	<section class="left">
-		<ul>
-			<li><a href="jobs.php">Jobs</a></li>
-			<li><a href="categories.php">Categories</a></li>
+$jobId = (int) ($_GET['id'] ?? $_POST['job_id'] ?? 0);
+$job   = (new JobController())->find($jobId);
 
-		</ul>
-	</section>
+if (!$job || $job->isArchived) {
+    http_response_code(404);
+    loadTemplate(
+        __DIR__ . '/../templates/notFound.html.php',
+        ['pageTitle' => 'Job Not Found'],
+        __DIR__ . '/../templates/header.html.php',
+        __DIR__ . '/../templates/footer.html.php'
+    );
+    exit;
+}
 
-	<section class="right">
+$errors  = [];
+$success = false;
 
-<?php
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    Csrf::verify();
 
-		if (isset($_POST['submit'])) {
+    [$success, $errors] = (new ApplicantController())->submitApplication($jobId, $_POST, $_FILES);
+}
 
-
-
-
-
-		if ($_FILES['cv']['error'] == 0) {
-
-			$parts = explode('.', $_FILES['cv']['name']);
-
-			$extension = end($parts);
-
-			$fileName = uniqid() . '.' . $extension;
-
-			move_uploaded_file($_FILES['cv']['tmp_name'], 'cvs/' . $fileName);
-
-			$criteria = [
-				'name' => $_POST['name'],
-				'email' => $_POST['email'],
-				'details' => $_POST['details'],
-				'jobId' => $_POST['jobId'],
-				'cv' => $fileName
-			];
-
-			$stmt = $pdo->prepare('INSERT INTO applicants (name, email, details, jobId, cv)
-							   VALUES (:name, :email, :details, :jobId, :cv)');
-
-			$stmt->execute($criteria);
-
-			echo 'Your application is complete. We will contact you after the closing date.';
-
-
-		}
-		else {
-			echo 'There was an error uploading your CV';
-		}
-
-
-
-	}
-	else {
-
-			$stmt = $pdo->prepare('SELECT * FROM job WHERE id = :id');
-
-			$stmt->execute($_GET);
-
-			$job = $stmt->fetch();
-			?>
-
-			<h2>Apply for <?=$job['title'];?></h2>
-
-			<form action="apply.php" method="POST" enctype="multipart/form-data">
-				<label>Your name</label>
-				<input type="text" name="name" />
-
-				<label>E-mail address</label>
-				<input type="text" name="email" />
-
-				<label>Cover letter</label>
-				<textarea name="details"></textarea>
-
-				<label>CV</label>
-				<input type="file" name="cv" />
-
-				<input type="hidden" name="jobId" value="<?=$job['id'];?>" />
-
-				<input type="submit" name="submit" value="Apply" />
-
-			</form>
-
-
-
-		<?php
-
-	}
-
-
-
-
-	?>
-
-</section>
-	</main>
-
-
-	<footer>
-		&copy; Jo's Jobs 2017
-	</footer>
-</body>
-</html>
-
-
+loadTemplate(
+    __DIR__ . '/../templates/apply.html.php',
+    [
+        'pageTitle' => 'Apply: ' . $job->title,
+        'job'       => $job,
+        'errors'    => $errors,
+        'success'   => $success,
+    ],
+    __DIR__ . '/../templates/header.html.php',
+    __DIR__ . '/../templates/footer.html.php'
+);

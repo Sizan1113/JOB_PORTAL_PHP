@@ -1,55 +1,38 @@
-<!DOCTYPE html>
-<html>
-	<head>
-		<link rel="stylesheet" href="/styles.css"/>
-		<title>Jo's Jobs - Home</title>
-	</head>
-	<body>
-	<header>
-		<section>
-			<aside>
-				<h3>Office Hours:</h3>
-				<p>Mon-Fri: 09:00-17:30</p>
-				<p>Sat: 09:00-17:00</p>
-				<p>Sun: Closed</p>
-			</aside>
-			<h1>Jo's Jobs</h1>
+<?php
+/**
+ * public/index.php
+ *
+ * Public homepage. Builds an $output array, then hands it to
+ * loadTemplate() along with the shared header/footer fragments - no
+ * database logic ever appears inside the template itself.
+ */
 
-		</section>
-	</header>
-	<nav>
-		<ul>
-			<li><a href="/">Home</a></li>
-			<li>Jobs
-				<ul>
-					<li><a href="it.php">IT</a></li>
-					<li><a href="hr.php">Human Resources</a></li>
-					<li><a href="sales.php">Sales</a></li>
+declare(strict_types=1);
 
-				</ul>
-			</li>
-			<li><a href="/about.html">About Us</a></li>
-		</ul>
+require_once __DIR__ . '/../bootstrap.php';
 
-	</nav>
-<img src="images/randombanner.php"/>
-	<main class="home">
-		<p>Welcome to Jo's Jobs, we're a recruitment agency based in Northampton. We offer a range of different office jobs. Get in touch if you'd like to list a job with us.</a></p>
+use JosJobs\JobController;
+use JosJobs\Config;
 
-		<h2>Select the type of job you are looking for:</h2>
-		<ul>
-					<li><a href="it.php">IT</a></li>
-					<li><a href="hr.php">Human Resources</a></li>
-					<li><a href="sales.php">Sales</a></li>
+$jobController = new JobController();
 
-				</ul>
-			</li>
+$latestJobs = $jobController->findAll([
+    'activeOnly' => true,
+    'orderBy'    => 'j.createdAt DESC',
+    'limit'      => 5,
+]);
 
-	</main>
+$closingSoon = $jobController->findClosingSoon(Config::CLOSING_SOON_COUNT);
 
+$output = [
+    'pageTitle'   => 'Home',
+    'latestJobs'  => $latestJobs,
+    'closingSoon' => $closingSoon,
+];
 
-	<footer>
-		&copy; Jo's Jobs 2017
-	</footer>
-</body>
-</html>
+loadTemplate(
+    __DIR__ . '/../templates/home.html.php',
+    $output,
+    __DIR__ . '/../templates/header.html.php',
+    __DIR__ . '/../templates/footer.html.php'
+);

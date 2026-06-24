@@ -1,27 +1,22 @@
-<?php if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] == true) { ?>
+<?php
+/**
+ * adminTemplates/adminHome.html.php
+ *
+ * Expects: $activeJobs, $archivedJobs, $categoryCount, $newEnquiries, $totalClients
+ */
+?>
+<h1>Dashboard</h1>
 
-<section class="left">
-    <ul>
-        <li><a href="jobs.php">Jobs</a></li>
-        <li><a href="categories.php">Categories</a></li>
-    </ul>
-</section>
+<div class="stat-grid">
+    <div class="stat-card"><span class="stat-num"><?= (int) $activeJobs ?></span><span class="stat-label">Active Jobs</span></div>
+    <div class="stat-card"><span class="stat-num"><?= (int) $archivedJobs ?></span><span class="stat-label">Archived Jobs</span></div>
+    <div class="stat-card"><span class="stat-num"><?= (int) $categoryCount ?></span><span class="stat-label">Categories</span></div>
+    <div class="stat-card alert-card"><span class="stat-num"><?= (int) $newEnquiries ?></span><span class="stat-label">New Enquiries</span></div>
+    <div class="stat-card"><span class="stat-num"><?= (int) $totalClients ?></span><span class="stat-label">Clients</span></div>
+</div>
 
-<section class="right">
-    <h2>You are now logged in</h2>
-</section>
-
-<?php } else { ?>
-
-<h2>Log in</h2>
-
-<form action="index.php" method="post" style="padding: 40px">
-
-    <label>Enter Password</label>
-    <input type="password" name="password" />
-
-    <input type="submit" name="submit" value="Log In" />
-
-</form>
-
-<?php } ?>
+<div class="admin-quick-links">
+    <a href="/admin/index.php?page=jobForm" class="btn btn-primary">+ Add Job</a>
+    <a href="/admin/index.php?page=enquiries" class="btn btn-secondary">View Enquiries</a>
+    <a href="/admin/index.php?page=clients" class="btn btn-secondary">View Clients</a>
+</div>

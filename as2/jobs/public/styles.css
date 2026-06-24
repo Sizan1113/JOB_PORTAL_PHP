@@ -1,122 +1,240 @@
-/* import fonts */
-@import url('https://stockfont.org/?3e1218d9a01517d5734a1be9e67be4af797abff1230ab272235ec8ed759251d6');
-* {margin: 0; padding: 0;}
+/* styles.css – Jo's Jobs site-wide styles */
 
-html {font-family: 'Oxygen-Regular', verdana, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {background-color: #eaeaea;}
-header {background-color: #4b72ad
-
-; color: white;
-
-height: 200px;
-
+:root {
+    --primary:    #1a5276;
+    --primary-dk: #154360;
+    --accent:     #e67e22;
+    --danger:     #c0392b;
+    --warning:    #f39c12;
+    --success:    #27ae60;
+    --bg:         #f4f6f8;
+    --card-bg:    #ffffff;
+    --text:       #2c3e50;
+    --text-light: #7f8c8d;
+    --border:     #dde1e7;
+    --radius:     6px;
+    --shadow:     0 2px 8px rgba(0,0,0,.08);
+    --font:       'Segoe UI', Arial, sans-serif;
 }
 
-header img {width: 500px; float: left; background-color: white; border-radius: 20px; margin-top: 20px;}
-header aside {float: right; margin-top: 15px;}
-header section {width: 1000px; display: block; margin:auto;}
-header h1 {float: left; margin-left: 20px;}
-nav {width: 100%; background-color: #264f87; overflow: auto;}
-body > img {width: 100%; display: block;}
-nav ul {width: 1000px; margin: auto; display: block; list-style-type: none;}
-nav ul li {width: 25%; float: left; overflow: auto; text-align: center;}
-nav li {color: white; padding-top: 10px; display: block;}
-nav a {color: white; text-decoration: none}
-nav ul ul {
-	max-height: 0;
-	position: absolute;
-	overflow: hidden;
-	background-color: #264f87;
-	transition: max-height 0.5s;
-	margin-left: 4em;
-	width: 20vw;
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── LAYOUT ─────────────────────────────────────────────── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* ── HEADER / NAV ───────────────────────────────────────── */
+header {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    position: sticky; top: 0; z-index: 100;
 }
-main ul {
-	margin-left: 3em;
+.header-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: .75rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.logo a { color: #fff; font-size: 1.4rem; font-weight: 700; letter-spacing: .5px; }
+
+nav ul { list-style: none; display: flex; gap: .25rem; flex-wrap: wrap; }
+nav ul li { position: relative; }
+nav ul li a {
+    display: block; padding: .4rem .8rem;
+    color: rgba(255,255,255,.9); border-radius: var(--radius);
+    font-size: .9rem; transition: background .15s;
+}
+nav ul li a:hover { background: rgba(255,255,255,.15); text-decoration: none; color: #fff; }
+
+/* Dropdown */
+nav ul .dropdown {
+    display: none; position: absolute; top: 100%; left: 0;
+    background: var(--primary-dk); min-width: 200px;
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    flex-direction: column; gap: 0;
+}
+nav ul li:hover > .dropdown { display: flex; }
+nav ul .dropdown li a { border-radius: 0; white-space: nowrap; }
+
+/* ── MAIN ───────────────────────────────────────────────── */
+main.container { padding-top: 2rem; padding-bottom: 3rem; min-height: 70vh; }
+
+h1 { font-size: 1.9rem; margin-bottom: 1rem; color: var(--primary); }
+h2 { font-size: 1.35rem; margin: 1.5rem 0 .75rem; }
+p  { margin-bottom: .85rem; }
+
+/* ── HERO ───────────────────────────────────────────────── */
+.hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dk) 100%);
+    color: #fff; border-radius: var(--radius);
+    padding: 3rem 2rem; text-align: center; margin-bottom: 2rem;
+}
+.hero h1 { color: #fff; font-size: 2.2rem; margin-bottom: .5rem; }
+.hero p   { color: rgba(255,255,255,.85); font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+/* ── HOME GRID ──────────────────────────────────────────── */
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 680px) { .home-grid { grid-template-columns: 1fr; } }
+
+.home-section {
+    background: var(--card-bg); border-radius: var(--radius);
+    padding: 1.5rem; box-shadow: var(--shadow);
 }
 
-nav ul ul li { float: none; text-align: left;  margin-left: 3em; width: auto;}
+/* ── JOB CARDS ──────────────────────────────────────────── */
+.job-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1rem; }
 
- li:hover ul { max-height: 400px; }
-
-
-main a {
-	color: #333;
+.job-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: .85rem 1rem;
+    display: flex; flex-direction: column; gap: .25rem;
+    box-shadow: var(--shadow); transition: border-color .15s;
 }
+.job-card:hover { border-color: var(--primary); }
+.job-title { font-weight: 600; font-size: 1rem; color: var(--primary); }
+.job-meta  { font-size: .85rem; color: var(--text-light); }
+.closing   { font-size: .8rem; color: var(--text-light); }
+.urgent-date { color: var(--danger); font-weight: 600; }
+.job-card.urgent { border-left: 3px solid var(--danger); }
 
-nav {font-family: 'Oxygen-Regular';}
-header section {  display: block; font-family: 'Oxygen-Regular', cursive;}
+/* ── SEARCH FORM ────────────────────────────────────────── */
+.search-form {
+    display: flex; flex-wrap: wrap; gap: .6rem;
+    background: var(--card-bg); padding: 1rem;
+    border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 1.25rem;
+}
+.search-form input, .search-form select {
+    flex: 1; min-width: 160px; padding: .5rem .75rem;
+    border: 1px solid var(--border); border-radius: var(--radius); font-size: .9rem;
+}
+.results-count { font-size: .9rem; color: var(--text-light); margin-bottom: .75rem; }
 
-header h1 {font-weight: normal;}
+/* ── PAGINATION ─────────────────────────────────────────── */
+.pagination { display: flex; gap: .4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.pagination a {
+    padding: .4rem .75rem; border: 1px solid var(--border);
+    border-radius: var(--radius); font-size: .9rem; color: var(--primary);
+}
+.pagination a.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.pagination a:hover  { background: var(--bg); text-decoration: none; }
 
+/* ── BUTTONS ────────────────────────────────────────────── */
+.btn {
+    display: inline-block; padding: .5rem 1.1rem;
+    border-radius: var(--radius); font-size: .9rem; font-weight: 600;
+    cursor: pointer; border: none; transition: background .15s, opacity .15s;
+    text-decoration: none; text-align: center;
+}
+.btn:hover { opacity: .88; text-decoration: none; }
+.btn-primary   { background: var(--primary);  color: #fff; }
+.btn-secondary { background: var(--border);   color: var(--text); }
+.btn-danger    { background: var(--danger);   color: #fff; }
+.btn-warning   { background: var(--warning);  color: #fff; }
+.btn-small     { padding: .3rem .65rem; font-size: .8rem; }
 
-h1 { font-size:4em; color: white; text-align: center; padding-top: 20px; text-shadow: 2px 2px 2px #000;}
+/* ── FORMS ──────────────────────────────────────────────── */
+.form-standard  { max-width: 640px; }
+.form-inline    { display: flex; gap: .6rem; align-items: center; margin-bottom: 1.5rem; }
+.form-group     { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; }
+.form-group label { font-weight: 600; font-size: .9rem; }
+.form-group input, .form-group select, .form-group textarea {
+    padding: .5rem .75rem; border: 1px solid var(--border);
+    border-radius: var(--radius); font-size: .95rem; font-family: var(--font);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26,82,118,.15);
+}
+.req { color: var(--danger); }
 
-main {min-height: 50vh; background-color: #fff; width: 70vw; display: block; margin: auto; box-shadow: 0px 0px 10px #888; color:#444;}
-footer {min-height: 5vh; color: white;}
+/* ── ALERTS ─────────────────────────────────────────────── */
+.alert {
+    padding: .85rem 1rem; border-radius: var(--radius);
+    margin-bottom: 1rem; font-size: .95rem;
+}
+.alert ul { margin: .35rem 0 0 1.2rem; }
+.alert-success { background: #d5f5e3; border: 1px solid #a9dfbf; color: #1e8449; }
+.alert-error   { background: #fadbd8; border: 1px solid #f1948a; color: #922b21; }
 
-main h2 {font-size:2em;}
-.home {padding: 5vw; width: 60vw;}
+/* ── TABLE (public) ─────────────────────────────────────── */
+.job-info-table { border-collapse: collapse; margin-bottom: 1.25rem; }
+.job-info-table th,
+.job-info-table td { padding: .5rem .85rem; border: 1px solid var(--border); font-size: .95rem; }
+.job-info-table th { background: var(--bg); width: 140px; }
 
-p, li, h2 {margin-bottom: 1em;}
-ol {margin-left: 30px;}
+/* ── JOB DETAIL ─────────────────────────────────────────── */
+.job-detail { background: var(--card-bg); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
+.job-description { margin: 1.25rem 0; }
 
-pre {margin-top: 20px;}
-code {background-color: #ccc;}
-pre code {display: block;}
+/* ── CAREERS ADVICE ──────────────────────────────────────── */
+.advice-section { background: var(--card-bg); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: var(--shadow); }
+.advice-section ul { margin: .5rem 0 0 1.25rem; }
+.advice-section li { margin-bottom: .35rem; }
+.intro { font-size: 1.05rem; color: var(--text-light); margin-bottom: 1.5rem; }
+.cta-box { background: var(--primary); color: #fff; border-radius: var(--radius); padding: 1.5rem 2rem; text-align: center; margin-top: 1.5rem; }
+.cta-box h3 { color: #fff; margin-bottom: 1rem; }
+.cta-box .btn-secondary { background: rgba(255,255,255,.2); color: #fff; margin-left: .5rem; }
 
-footer {background-color: #4b72ad; padding: 10px; color: white;}
+/* ── BADGES ─────────────────────────────────────────────── */
+.badge { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--border); color: var(--text); }
+.badge-success { background: #d5f5e3; color: #1e8449; }
+.badge-warning  { background: #fdebd0; color: #a04000; }
 
-form select, form label, form input, form textarea {float: left; width: 200px; padding: 10px; margin-top: 20px;}
-form label {clear: left;}
-textarea {height: 100px;}
-form input[type="text"], form input[type="password"], textarea {color: #999; font-family: verdana, sans-serif}
-input[type="submit"] {clear: both; margin-left: 220px; width: 220px;}
+/* ── LOGIN BOX ──────────────────────────────────────────── */
+.login-body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: var(--bg); }
+.login-box {
+    background: var(--card-bg); border-radius: var(--radius);
+    padding: 2.5rem; width: 100%; max-width: 400px; box-shadow: var(--shadow);
+}
+.login-box h1 { margin-bottom: 1.25rem; }
 
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer { background: var(--primary-dk); color: rgba(255,255,255,.8); padding: 1.5rem 0; margin-top: 3rem; }
+.footer-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; text-align: center; }
+.footer-inner a { color: rgba(255,255,255,.75); margin: 0 .3rem; }
+.footer-inner a:hover { color: #fff; }
+footer nav { margin-top: .5rem; font-size: .9rem; }
 
-.left ul {list-style-type: none }
-section a {color: #444;}
+/* ── ADMIN / CLIENT PORTAL (shared) ──────────────────────── */
+.admin-body  { background: #eef0f3; }
+.admin-header { background: #1a252f; }
+.admin-main { padding-top: 1.75rem; padding-bottom: 3rem; }
+.subheading { color: var(--text-light); margin-top: -.5rem; margin-bottom: 1.25rem; }
 
-form select {width: 220px;}
-table {width: 100%; margin-top: 20px;}
-td {padding: 5px; border-bottom: 1px solid #333;}
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem; margin-bottom: 1.5rem;
+}
+.stat-card {
+    background: #fff; border-radius: 6px;
+    padding: 1.25rem 1rem; text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.07);
+    display: flex; flex-direction: column; gap: .35rem;
+}
+.alert-card { border-top: 3px solid var(--danger); }
+.stat-num   { font-size: 2.2rem; font-weight: 700; color: var(--primary); }
+.stat-label { font-size: .85rem; color: var(--text-light); }
 
-.jobs {list-style-type: none}
-.jobs strong {width: 150px; float:  left; clear: left;}
-.jobs p {width: 500px; float: left;}
+.admin-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.07); }
+.admin-table th { background: var(--primary); color: #fff; padding: .65rem .85rem; text-align: left; font-size: .85rem; }
+.admin-table td { padding: .6rem .85rem; border-bottom: 1px solid var(--border); font-size: .9rem; vertical-align: middle; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: #f8f9fa; }
 
-.jobs li {padding-top: 20px; padding-bottom: 20px; border-bottom: 2px solid #aaa; overflow: auto}
-.jobs a {float: right; clear: both;}
+.admin-toolbar { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
+.admin-quick-links { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
-img.shop {width: 800px;}
+.tab-nav { display: flex; gap: .35rem; margin-bottom: 1.25rem; border-bottom: 2px solid var(--border); }
+.tab-nav a {
+    padding: .5rem 1rem; border-radius: 4px 4px 0 0;
+    font-size: .9rem; color: var(--text);
+    border: 1px solid transparent; margin-bottom: -2px;
+}
+.tab-nav a.active { border-color: var(--border) var(--border) #fff; background: #fff; font-weight: 600; color: var(--primary); }
+.tab-nav a:hover { text-decoration: none; background: var(--bg); }
 
-.stock, .sidebar {display: table;}
-.stock > ul, .sidebar .left { width: 10vw; list-style-type: none; display: table-cell; padding: 10px; background-color: #555; margin: 0;}
-
-.stock .products, .sidebar .right {display: table-cell; padding: 20px;}
-
-.stock > ul a, .sidebar .left a {color: white; text-decoration: none;}
-
-table td input[type="submit"] {margin: 0; float: right; width: auto; padding: auto;}
-
-.listing ul {margin-top: 40px; list-style-type: none;}
-.listing li {border-top: 2px solid #888; padding: 20px; overflow: auto;}
-
-.listing li .noimage, .listing li img {width: 20%; margin-right: 4%; min-height: 50px; float: left;}
-.listing .info {float: left; width: 75%;}
-
-.current {background-color: #ddd; color: #333; display: block; }
-.current a {color: #333 !important;}
-.stock > ul .current a {color: #333;}
-.categories li {margin: 0; padding: 0.5em; font-size: 2em;}
-
-.products > img {max-height: 300px;}
-
-a:hover {color: #ccc !important;}
-
-.right {padding: 20px;}
-
-main h1 {color: #666;}
-
-main img {display: block;}
+.admin-footer { text-align: center; padding: 1rem; font-size: .85rem; color: var(--text-light); border-top: 1px solid var(--border); margin-top: 2rem; }
