@@ -1,7 +1,5 @@
 <?php
 /**
- * adminTemplates/staff.html.php
- *
  * Expects: $staffUsers (StaffUser[]), $flash
  * Jo's requirement #7: per-staff accounts replacing the shared password.
  */

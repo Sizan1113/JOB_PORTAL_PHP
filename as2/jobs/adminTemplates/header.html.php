@@ -1,11 +1,5 @@
 <?php
-/**
- * adminTemplates/header.html.php
- *
- * Header/navigation for the staff admin area, kept in its own folder
- * separate from the public and client templates. Pure presentation -
- * the only "logic" here is reading already-set Auth session values.
- */
+
 
 use JosJobs\Auth;
 

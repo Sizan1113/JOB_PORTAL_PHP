@@ -1,11 +1,5 @@
 <?php
-/**
- * adminTemplates/login.html.php
- *
- * Standalone page (own <html> chrome, no shared admin header/footer)
- * since the person isn't authenticated yet.
- * Expects: $error (string), $pageTitle
- */
+
 use JosJobs\Csrf;
 ?>
 <!DOCTYPE html>

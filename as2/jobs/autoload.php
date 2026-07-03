@@ -5,15 +5,7 @@
  * Single autoloader for the whole project. Registered once (from
  * index.php) and used everywhere after that — no file in this project
  * ever contains a manual `require '../classes/Job.php'` style include.
- *
- * Classes are still namespaced under JosJobs\* (to avoid name clashes
- * between e.g. a Job entity and PHP built-ins), but the folder layout
- * itself stays flat and simple to match the rest of the project:
- *
- *   JosJobs\Job              -> classes/Job.php
- *   JosJobs\JobController    -> controller/jobController.php
- *
- * The two folders are searched in order; the first matching file wins.
+
  */
 
 spl_autoload_register(function (string $class): void {

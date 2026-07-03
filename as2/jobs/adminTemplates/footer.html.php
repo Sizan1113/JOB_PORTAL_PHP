@@ -1,7 +1,5 @@
 <?php
-/**
- * adminTemplates/footer.html.php
- */
+
 $copyrightYear = $copyrightYear ?? date('Y');
 ?>
 </main>

@@ -3,11 +3,8 @@
  * categoryPage.php
  *
  * Shared logic used by every category-listing entry file
- * (it.php, hr.php, sales.php, category.php). Each of those files is
- * only a few lines long - they just call renderCategoryPage() with
- * the right filter - so the search/pagination logic that drives all
- * four pages lives in exactly one place instead of being copy-pasted
- * four times.
+ * (it.php, hr.php, sales.php, category.php). 
+ 
  */
 
 declare(strict_types=1);
